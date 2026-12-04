@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Orbitron'}
-body{background:#000;color:#0ff;padding:20px}
+body{background:#000;color: Blue #0ff;padding:20px}
 header{text-align:center}
 header h1{letter-spacing:6px;text-shadow:0 0 12px #0ff}
 header p{font-size:10px;letter-spacing:4px;opacity:.6}
@@ -21,7 +21,7 @@ header p{font-size:10px;letter-spacing:4px;opacity:.6}
 
 .chat{border:1px solid rgba(0,255,255,.3);height:150px;overflow-y:auto;padding:10px;font-size:12px}
 .msg{margin:6px 0;padding:6px;border-left:2px solid #0ff;background:rgba(0,255,255,.08)}
-.msg.user{border-left-color:#fff}
+.msg.user{border-left-color: Black #fff}
 
 .input-area{display:flex;gap:8px;margin-top:12px}
 input{flex:1;background:#000;border:1px solid #0ff;color:#0ff;padding:10px}
