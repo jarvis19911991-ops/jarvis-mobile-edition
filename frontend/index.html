@@ -1,4 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>J.A.R.V.I.S — Color Coded Source</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;padding:22px;background:#080d19;color:#e8f2ff;font-family:Arial,sans-serif}
+h1{color:#37dcff;text-align:center;letter-spacing:3px;text-shadow:0 0 14px #00cfff}
+p{color:#9eb5ca;text-align:center}
+section{max-width:1000px;margin:22px auto;border:1px solid #174d65;border-radius:12px;overflow:hidden;background:#101a2b;box-shadow:0 0 18px #00cfff22}
+h2{margin:0;padding:14px 18px;color:#42dfff;background:#14263a;font-size:17px}
+pre{margin:0;padding:18px;overflow:auto;font-size:13px;line-height:1.65}
+code{font-family:Consolas,monospace}
+</style>
+</head>
+<body>
+<h1>J.A.R.V.I.S</h1><p>MOBILE EDITION · COLOR-CODED SOURCE FILES</p>
+<section><h2>📄 index.html</h2><pre><code class="language-html" id="html-code"></code></pre></section>
+<section><h2>🎨 style.css</h2><pre><code class="language-css" id="css-code"></code></pre></section>
+<section><h2>⚙️ script.js</h2><pre><code class="language-javascript" id="js-code"></code></pre></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+<script>
+const sources = {
+  "html-code": `<!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
@@ -8,24 +34,28 @@
 </head>
 <body>
   <header><h1>J.A.R.V.I.S</h1><p>MOBILE EDITION</p></header>
+
   <div class="core">
     <div class="ring r1"></div>
     <div class="ring r2"></div>
     <div class="center"></div>
   </div>
   <p class="core-text">CORE ACTIVE</p>
+
   <div class="status">
     <h2>SYSTEM STATUS</h2>
     <div class="row"><span>AI CORE</span><b class="on">● ONLINE</b></div>
     <div class="row"><span>NETWORK</span><b class="on">● ONLINE</b></div>
-    <div class="row"><span>VOICE</span><b class="off">○ LOCKED</b></div>
-    <div class="row"><span>MEMORY</span><b class="off">○ LOCKED</b></div>
+    <div class="row"><span>VOICE</span><b class="off">● LOCKED</b></div>
+    <div class="row"><span>MEMORY</span><b class="off">● LOCKED</b></div>
   </div>
+
   <div class="chat" id="chat"></div>
   <div class="input-area">
     <input id="msg" placeholder="Ask J.A.R.V.I.S...">
     <button id="send">SEND</button>
   </div>
+
   <script src="script.js"></script>
 </body>
 </html>
