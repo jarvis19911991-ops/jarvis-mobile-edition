@@ -789,3 +789,10 @@ ${repo.html_url}`
 
   return null;
 }
+const toolResult = await handleTools(userMessage);
+
+if (toolResult !== null) {
+  return toolResult;
+}
+
+// Tool match కాకపోతే Gemini Brain కు పంపాలి
