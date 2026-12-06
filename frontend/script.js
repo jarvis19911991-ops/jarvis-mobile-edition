@@ -7,11 +7,12 @@ if(!API_KEY){
 }
 
 // ===== 2. SMART MODELS (ఒకటి fail అయితే next auto try) =====
-const MODELS = ["gemini-3.6-flash", "gemini-flash-latest"];
 
-const chat = document.getElementById('chat');
-const input = document.getElementById('msg');
-const micBtn = document.getElementById('mic-btn');
+const MODELS = [
+    "gemini-3.8-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite"
+];
 
 // ===== 3. GEMINI BRAIN (auto-fallback) =====
 async function callGemini(p){
