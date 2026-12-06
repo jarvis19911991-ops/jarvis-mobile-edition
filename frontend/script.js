@@ -797,3 +797,151 @@ if (toolResult !== null) {
 }
 
 // Tool match కాకపోతే Gemini Brain కు పంపాలి
+// ================================================
+// J.A.R.V.I.S - SMART GEMINI + 18 TOOLS
+// ================================================
+
+async function askGemini(p) {
+    const message = String(p || "").trim();
+    if (!message) return;
+
+    const status = add("J.A.R.V.I.S: Thinking...", "ai");
+
+    try {
+        // 1. SAVE USER MESSAGE
+        MEMORY.push({
+            role: "user",
+            text: message
+        });
+
+        // 2. CHECK FREE TOOLS FIRST
+        let toolResult = null;
+
+        try {
+            toolResult = await handleTools(message);
+        } catch (toolError) {
+            console.error("Tool error:", toolError);
+        }
+
+        // 3. TOOL RESULT
+        if (toolResult !== null && toolResult !== undefined) {
+            const reply = String(toolResult);
+
+            MEMORY.push({
+                role: "model",
+                text: reply
+            });
+
+            saveMemory();
+
+            status.innerText = "J.A.R.V.I.S: " + reply;
+            speak(reply);
+            return;
+        }
+
+        // 4. GEMINI BRAIN
+        const reply = await callGemini(message);
+
+        MEMORY.push({
+            role: "model",
+            text: reply
+        });
+
+        saveMemory();
+
+        status.innerText = "J.A.R.V.I.S: " + reply;
+        speak(reply);
+
+    } catch (e) {
+        status.innerText =
+            "J.A.R.V.I.S: ERROR - " + e.message;
+
+        console.error("JARVIS error:", e);
+    }
+}
+
+// ================================================
+// GEMINI API CONNECTION
+// ================================================
+
+async function callGemini(p) {
+    if (!API_KEY) {
+        throw new Error("Gemini API Key missing.");
+    }
+
+    const contents = MEMORY
+        .slice(-12)
+        .map(m => ({
+            role: m.role,
+            parts: [{ text: m.text }]
+        }));
+
+    let lastErr;
+
+    for (const model of MODELS) {
+        try {
+            const res = await fetch(
+                `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(API_KEY)}`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        contents,
+                        generationConfig: {
+                            temperature: 0.7,
+                            maxOutputTokens: 2048
+                        }
+                    })
+                }
+            );
+
+            const data = await res.json();
+
+            if (!res.ok || data.error) {
+                lastErr = new Error(
+                    data.error?.message || "Gemini API error"
+                );
+
+                if (
+                    res.status === 429 ||
+                    res.status === 500 ||
+                    res.status === 502 ||
+                    res.status === 503 ||
+                    res.status === 504 ||
+                    /quota|rate|unavailable|deprecated|high demand/i.test(lastErr.message)
+                ) {
+                    continue;
+                }
+
+                throw lastErr;
+            }
+
+            const reply = data.candidates?.[0]?.content?.parts
+                ?.filter(part => typeof part.text === "string")
+                .map(part => part.text)
+                .join("\n");
+
+            if (!reply) {
+                throw new Error(
+                    "Gemini returned an empty response."
+                );
+            }
+
+            return reply;
+
+        } catch (e) {
+            lastErr = e;
+
+            if (
+                !/quota|rate|unavailable|high demand|deprecated/i.test(e.message) &&
+                !/Failed to fetch|NetworkError/i.test(e.message)
+            ) {
+                throw e;
+            }
+        }
+    }
+
+    throw lastErr || new Error("All Gemini models failed.");
+}
