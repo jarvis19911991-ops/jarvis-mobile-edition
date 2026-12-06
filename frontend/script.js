@@ -1,7 +1,7 @@
 
 /* =====================================================
    J.A.R.V.I.S GROWTH OS
-   COMPLETE SMART AI ASSISTANT
+   MOBILE SPEED OPTIMIZED
    GEMINI + MEMORY + VISION + VOICE + 18 FREE TOOLS
    ===================================================== */
 
@@ -14,20 +14,23 @@ if (!API_KEY) {
     API_KEY = prompt("Enter your Gemini API Key:");
 
     if (API_KEY) {
-        localStorage.setItem("jarvis_key", API_KEY.trim());
         API_KEY = API_KEY.trim();
+        localStorage.setItem("jarvis_key", API_KEY);
     }
 }
 
 
-/* ===== 2. GEMINI MODELS ===== */
+/* ===== 2. FAST GEMINI MODELS ===== */
 
 const MODELS = [
     "gemini-3.8-flash",
-    "gemini-3.6-flash",
-    "gemini-3.5-flash-lite",
-    "gemini-3.1-flash-lite"
+    "gemini-3.5-flash-lite"
 ];
+
+const MAX_HISTORY = 6;
+const REQUEST_TIMEOUT = 25000;
+
+let isProcessing = false;
 
 
 /* ===== 3. MEMORY SYSTEM ===== */
@@ -132,7 +135,7 @@ function speak(text) {
         String(text)
     );
 
-    utterance.rate = 1.0;
+    utterance.rate = 1.1;
     utterance.pitch = 0.9;
 
     const isTelugu = /[\u0C00-\u0C7F]/.test(text);
@@ -151,17 +154,15 @@ function speak(text) {
 }
 
 
-/* =====================================================
-   8. COMMON API HELPER
-   ===================================================== */
+/* ===== 8. COMMON API HELPER ===== */
 
-async function getJSON(url) {
+async function getJSON(url, timeoutMs = 8000) {
 
     const controller = new AbortController();
 
     const timeout = setTimeout(
         () => controller.abort(),
-        12000
+        timeoutMs
     );
 
     try {
@@ -182,8 +183,50 @@ async function getJSON(url) {
 }
 
 
+/* ===== 9. CACHED LOCATION ===== */
+
+let cachedPosition = null;
+let locationTime = 0;
+
+async function getLocation() {
+
+    if (
+        cachedPosition &&
+        Date.now() - locationTime < 300000
+    ) {
+        return cachedPosition;
+    }
+
+    if (!navigator.geolocation) {
+        throw new Error("Location unavailable.");
+    }
+
+    const position = await new Promise((resolve, reject) => {
+
+        navigator.geolocation.getCurrentPosition(
+            resolve,
+            reject,
+            {
+                timeout: 7000,
+                maximumAge: 300000,
+                enableHighAccuracy: false
+            }
+        );
+    });
+
+    cachedPosition = {
+        lat: position.coords.latitude,
+        lon: position.coords.longitude
+    };
+
+    locationTime = Date.now();
+
+    return cachedPosition;
+}
+
+
 /* =====================================================
-   9. TOOL ROUTER - 18 TOOLS
+   10. TOOL ROUTER - ALL 18 TOOLS
    ===================================================== */
 
 async function handleTools(text) {
@@ -251,24 +294,10 @@ async function handleTools(text) {
 
             } else {
 
-                const position = await new Promise(
-                    (resolve, reject) => {
+                const location = await getLocation();
 
-                        if (!navigator.geolocation) {
-                            reject(new Error("Location unavailable"));
-                            return;
-                        }
-
-                        navigator.geolocation.getCurrentPosition(
-                            resolve,
-                            reject,
-                            { timeout: 10000 }
-                        );
-                    }
-                );
-
-                lat = position.coords.latitude;
-                lon = position.coords.longitude;
+                lat = location.lat;
+                lon = location.lon;
             }
 
             const data = await getJSON(
@@ -288,7 +317,6 @@ Rain: ${w.precipitation} mm
 Powered by Open-Meteo.`;
 
         } catch (e) {
-
             return "Weather Error: " + e.message;
         }
     }
@@ -327,7 +355,7 @@ Powered by Open-Meteo.`;
 
             speak("Boss, your timer is complete!");
 
-            alert("⏰ Boss! Your timer is complete.");
+            alert("Boss! Your timer is complete.");
 
         }, duration);
 
@@ -351,7 +379,6 @@ Powered by Open-Meteo.`;
 
             const source = match[1] || "en";
             const target = match[2];
-
             const sentence = match[3].trim();
 
             const data = await getJSON(
@@ -365,13 +392,10 @@ Powered by Open-Meteo.`;
                 return "Translation unavailable.";
             }
 
-            return (
-                "Translation:\n" +
-                data.responseData.translatedText
-            );
+            return "Translation:\n" +
+                data.responseData.translatedText;
 
         } catch (e) {
-
             return "Translation Error: " + e.message;
         }
     }
@@ -520,7 +544,6 @@ Powered by Open-Meteo.`;
             return "Answer: " + result;
 
         } catch (e) {
-
             return "Calculator Error: " + e.message;
         }
     }
@@ -561,7 +584,6 @@ Powered by Open-Meteo.`;
             return `${amount} ${from} = ${(amount * rate).toFixed(2)} ${to}`;
 
         } catch (e) {
-
             return "Currency Error: " + e.message;
         }
     }
@@ -598,7 +620,6 @@ Powered by Open-Meteo.`;
             }).join("\n\n") || "Meaning not found.";
 
         } catch (e) {
-
             return "Dictionary Error: " + e.message;
         }
     }
@@ -625,7 +646,6 @@ Powered by Open-Meteo.`;
             return data.extract || "No summary found.";
 
         } catch (e) {
-
             return "Wikipedia Error: " + e.message;
         }
     }
@@ -646,7 +666,6 @@ Powered by Open-Meteo.`;
                 : data.joke || "No joke available.";
 
         } catch (e) {
-
             return "Joke service unavailable.";
         }
     }
@@ -665,7 +684,6 @@ Powered by Open-Meteo.`;
             return "Interesting Fact:\n" + data.text;
 
         } catch (e) {
-
             return "Fact service unavailable.";
         }
     }
@@ -677,27 +695,10 @@ Powered by Open-Meteo.`;
 
         try {
 
-            const position = await new Promise(
-                (resolve, reject) => {
-
-                    if (!navigator.geolocation) {
-                        reject(new Error("Location unavailable"));
-                        return;
-                    }
-
-                    navigator.geolocation.getCurrentPosition(
-                        resolve,
-                        reject,
-                        { timeout: 10000 }
-                    );
-                }
-            );
-
-            const lat = position.coords.latitude;
-            const lon = position.coords.longitude;
+            const location = await getLocation();
 
             const data = await getJSON(
-                `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=sunrise,sunset&timezone=auto`
+                `https://api.open-meteo.com/v1/forecast?latitude=${location.lat}&longitude=${location.lon}&daily=sunrise,sunset&timezone=auto`
             );
 
             return `SUN INFORMATION
@@ -706,7 +707,6 @@ Sunrise: ${data.daily.sunrise[0]}
 Sunset: ${data.daily.sunset[0]}`;
 
         } catch (e) {
-
             return "Sunrise Error: " + e.message;
         }
     }
@@ -718,27 +718,10 @@ Sunset: ${data.daily.sunset[0]}`;
 
         try {
 
-            const position = await new Promise(
-                (resolve, reject) => {
-
-                    if (!navigator.geolocation) {
-                        reject(new Error("Location unavailable"));
-                        return;
-                    }
-
-                    navigator.geolocation.getCurrentPosition(
-                        resolve,
-                        reject,
-                        { timeout: 10000 }
-                    );
-                }
-            );
-
-            const lat = position.coords.latitude;
-            const lon = position.coords.longitude;
+            const location = await getLocation();
 
             const data = await getJSON(
-                `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi,pm2_5,pm10`
+                `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${location.lat}&longitude=${location.lon}&current=us_aqi,pm2_5,pm10`
             );
 
             const a = data.current;
@@ -750,7 +733,6 @@ PM2.5: ${a.pm2_5} µg/m³
 PM10: ${a.pm10} µg/m³`;
 
         } catch (e) {
-
             return "Air Quality Error: " + e.message;
         }
     }
@@ -787,7 +769,6 @@ Currencies: ${Object.keys(c.currencies || {}).join(", ")}
 Languages: ${Object.values(c.languages || {}).join(", ")}`;
 
         } catch (e) {
-
             return "Country Information unavailable.";
         }
     }
@@ -823,7 +804,6 @@ ${repo.html_url}`;
             }).join("\n\n") || "No repositories found.";
 
         } catch (e) {
-
             return "GitHub Error: " + e.message;
         }
     }
@@ -871,7 +851,6 @@ ${repo.html_url}`;
             return decodeURIComponent(value);
 
         } catch (e) {
-
             return "Invalid encoded URL.";
         }
     }
@@ -911,19 +890,17 @@ ${repo.html_url}`;
             return "Generated Password:\n" + password;
 
         } catch (e) {
-
             return "Password generation unavailable.";
         }
     }
 
 
-    // NO TOOL MATCH
     return null;
 }
 
 
 /* =====================================================
-   10. GEMINI BRAIN
+   11. FAST GEMINI BRAIN
    ===================================================== */
 
 async function callGemini() {
@@ -933,7 +910,7 @@ async function callGemini() {
     }
 
     const contents = MEMORY
-        .slice(-12)
+        .slice(-MAX_HISTORY)
         .map(m => ({
 
             role: m.role,
@@ -946,7 +923,16 @@ async function callGemini() {
 
     let lastErr;
 
-    for (const model of MODELS) {
+    for (let i = 0; i < MODELS.length; i++) {
+
+        const model = MODELS[i];
+
+        const controller = new AbortController();
+
+        const timeout = setTimeout(
+            () => controller.abort(),
+            REQUEST_TIMEOUT
+        );
 
         try {
 
@@ -959,8 +945,16 @@ async function callGemini() {
                         "Content-Type": "application/json"
                     },
 
+                    signal: controller.signal,
+
                     body: JSON.stringify({
-                        contents: contents
+
+                        contents: contents,
+
+                        generationConfig: {
+                            temperature: 0.5,
+                            maxOutputTokens: 512
+                        }
                     })
                 }
             );
@@ -969,17 +963,13 @@ async function callGemini() {
 
             if (!res.ok || data.error) {
 
-                lastErr = new Error(
+                const error = new Error(
                     data.error?.message || "Gemini API Error"
                 );
 
-                if (
-                    [404, 429, 500, 502, 503, 504].includes(res.status)
-                ) {
-                    continue;
-                }
+                error.status = res.status;
 
-                throw lastErr;
+                throw error;
             }
 
             const reply = data.candidates?.[0]?.content?.parts
@@ -997,12 +987,22 @@ async function callGemini() {
 
             lastErr = e;
 
-            if (
-                !/Failed to fetch|NetworkError|quota|rate|unavailable|deprecated|high demand/i.test(e.message)
-            ) {
-                throw e;
+            const retryable =
+                e.name === "AbortError" ||
+                [404, 429, 500, 502, 503, 504].includes(e.status);
+
+            // Try fallback only for retryable errors.
+            if (!retryable || i === MODELS.length - 1) {
+                break;
             }
+
+        } finally {
+            clearTimeout(timeout);
         }
+    }
+
+    if (lastErr?.name === "AbortError") {
+        throw new Error("Gemini request timed out. Please try again.");
     }
 
     throw lastErr || new Error("All Gemini models failed.");
@@ -1010,7 +1010,7 @@ async function callGemini() {
 
 
 /* =====================================================
-   11. SMART ASK GEMINI
+   12. SMART ASK GEMINI
    ===================================================== */
 
 async function askGemini(p) {
@@ -1019,24 +1019,30 @@ async function askGemini(p) {
 
     if (!message) return;
 
+    // Prevent multiple simultaneous requests.
+    if (isProcessing) {
+        add("J.A.R.V.I.S: Please wait for the current response.", "ai");
+        return;
+    }
+
+    isProcessing = true;
+
+    if (sendBtn) sendBtn.disabled = true;
+    if (camBtn) camBtn.disabled = true;
+
     const status = add(
         "J.A.R.V.I.S: Thinking...",
         "ai"
     );
 
-    if (!status) return;
-
     try {
-
-        // SAVE USER MESSAGE
 
         MEMORY.push({
             role: "user",
             text: message
         });
 
-        // CHECK TOOLS FIRST
-
+        // Check local tools before Gemini.
         const toolResult = await handleTools(message);
 
         let reply;
@@ -1047,12 +1053,8 @@ async function askGemini(p) {
 
         } else {
 
-            // GEMINI BRAIN
-
             reply = await callGemini();
         }
-
-        // SAVE AI RESPONSE
 
         MEMORY.push({
             role: "model",
@@ -1061,31 +1063,113 @@ async function askGemini(p) {
 
         saveMemory();
 
-        status.innerText = "J.A.R.V.I.S: " + reply;
+        if (status) {
+            status.innerText = "J.A.R.V.I.S: " + reply;
+        }
 
         speak(reply);
 
     } catch (e) {
 
-        status.innerText =
-            "J.A.R.V.I.S: ERROR - " + e.message;
+        if (status) {
+            status.innerText =
+                "J.A.R.V.I.S: ERROR - " + e.message;
+        }
 
         console.error("JARVIS Error:", e);
+
+    } finally {
+
+        isProcessing = false;
+
+        if (sendBtn) sendBtn.disabled = false;
+        if (camBtn) camBtn.disabled = false;
     }
 }
 
 
 /* =====================================================
-   12. CAMERA & IMAGE VISION
+   13. IMAGE RESIZE FOR MOBILE
+   ===================================================== */
+
+async function optimizeImage(file) {
+
+    const imageURL = URL.createObjectURL(file);
+
+    try {
+
+        const img = await new Promise((resolve, reject) => {
+
+            const image = new Image();
+
+            image.onload = () => resolve(image);
+            image.onerror = reject;
+
+            image.src = imageURL;
+        });
+
+        const maxSize = 1280;
+
+        const scale = Math.min(
+            1,
+            maxSize / Math.max(img.width, img.height)
+        );
+
+        const width = Math.round(img.width * scale);
+        const height = Math.round(img.height * scale);
+
+        const canvas = document.createElement("canvas");
+
+        canvas.width = width;
+        canvas.height = height;
+
+        const ctx = canvas.getContext("2d");
+
+        ctx.drawImage(img, 0, 0, width, height);
+
+        const blob = await new Promise(resolve => {
+            canvas.toBlob(resolve, "image/jpeg", 0.78);
+        });
+
+        if (!blob) {
+            throw new Error("Image compression failed.");
+        }
+
+        const dataURL = await new Promise((resolve, reject) => {
+
+            const reader = new FileReader();
+
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = reject;
+
+            reader.readAsDataURL(blob);
+        });
+
+        return {
+            base64: dataURL.split(",")[1],
+            mime: "image/jpeg"
+        };
+
+    } finally {
+        URL.revokeObjectURL(imageURL);
+    }
+}
+
+
+/* =====================================================
+   14. CAMERA & IMAGE VISION
    ===================================================== */
 
 if (camBtn && imgInput) {
 
     camBtn.onclick = () => {
+
+        if (isProcessing) return;
+
         imgInput.click();
     };
 
-    imgInput.onchange = () => {
+    imgInput.onchange = async () => {
 
         const file = imgInput.files?.[0];
 
@@ -1113,45 +1197,37 @@ if (camBtn && imgInput) {
             return;
         }
 
-        const reader = new FileReader();
+        const question =
+            input?.value.trim() ||
+            "What do you see in this image? Describe it.";
 
-        reader.onload = () => {
+        add(
+            "YOU: [IMAGE] " + question,
+            "user"
+        );
 
-            const base64 = reader.result.split(",")[1];
+        if (input) input.value = "";
 
-            const question =
-                input?.value.trim() ||
-                "What do you see in this image? Describe it.";
+        imgInput.value = "";
 
-            add(
-                "YOU: [IMAGE] " + question,
-                "user"
-            );
-
-            if (input) input.value = "";
-
-            askVision(base64, file.type, question);
-
-            imgInput.value = "";
-        };
-
-        reader.onerror = () => {
-            add("J.A.R.V.I.S: Image reading failed.", "ai");
-        };
-
-        reader.readAsDataURL(file);
+        await askVision(file, question);
     };
 }
 
 
-async function askVision(base64, mime, question) {
+async function askVision(file, question) {
+
+    if (isProcessing) return;
+
+    isProcessing = true;
+
+    if (sendBtn) sendBtn.disabled = true;
+    if (camBtn) camBtn.disabled = true;
 
     const status = add(
-        "J.A.R.V.I.S: Analyzing image...",
+        "J.A.R.V.I.S: Optimizing and analyzing image...",
         "ai"
     );
-
-    if (!status) return;
 
     try {
 
@@ -1159,9 +1235,22 @@ async function askVision(base64, mime, question) {
             throw new Error("Gemini API Key missing.");
         }
 
+        // Compress image before uploading.
+        const image = await optimizeImage(file);
+
+        let reply = null;
         let lastErr;
 
-        for (const model of MODELS) {
+        for (let i = 0; i < MODELS.length; i++) {
+
+            const model = MODELS[i];
+
+            const controller = new AbortController();
+
+            const timeout = setTimeout(
+                () => controller.abort(),
+                REQUEST_TIMEOUT
+            );
 
             try {
 
@@ -1174,6 +1263,8 @@ async function askVision(base64, mime, question) {
                             "Content-Type": "application/json"
                         },
 
+                        signal: controller.signal,
+
                         body: JSON.stringify({
 
                             contents: [{
@@ -1184,12 +1275,17 @@ async function askVision(base64, mime, question) {
 
                                     {
                                         inline_data: {
-                                            mime_type: mime,
-                                            data: base64
+                                            mime_type: image.mime,
+                                            data: image.base64
                                         }
                                     }
                                 ]
-                            }]
+                            }],
+
+                            generationConfig: {
+                                temperature: 0.5,
+                                maxOutputTokens: 512
+                            }
                         })
                     }
                 );
@@ -1198,20 +1294,16 @@ async function askVision(base64, mime, question) {
 
                 if (!res.ok || data.error) {
 
-                    lastErr = new Error(
+                    const error = new Error(
                         data.error?.message || "Vision API Error"
                     );
 
-                    if (
-                        [404, 429, 500, 502, 503, 504].includes(res.status)
-                    ) {
-                        continue;
-                    }
+                    error.status = res.status;
 
-                    throw lastErr;
+                    throw error;
                 }
 
-                const reply = data.candidates?.[0]?.content?.parts
+                reply = data.candidates?.[0]?.content?.parts
                     ?.filter(part => typeof part.text === "string")
                     .map(part => part.text)
                     .join("\n");
@@ -1220,51 +1312,69 @@ async function askVision(base64, mime, question) {
                     throw new Error("No image response received.");
                 }
 
-                MEMORY.push(
-                    {
-                        role: "user",
-                        text: "[IMAGE] " + question
-                    },
-                    {
-                        role: "model",
-                        text: reply
-                    }
-                );
-
-                saveMemory();
-
-                status.innerText = "J.A.R.V.I.S: " + reply;
-
-                speak(reply);
-
-                return;
+                break;
 
             } catch (e) {
 
                 lastErr = e;
 
-                if (
-                    !/Failed to fetch|NetworkError|quota|rate|unavailable|deprecated/i.test(e.message)
-                ) {
+                const retryable =
+                    e.name === "AbortError" ||
+                    [404, 429, 500, 502, 503, 504].includes(e.status);
+
+                if (!retryable || i === MODELS.length - 1) {
                     throw e;
                 }
+
+            } finally {
+                clearTimeout(timeout);
             }
         }
 
-        throw lastErr || new Error("Vision models unavailable.");
+        if (!reply) {
+            throw lastErr || new Error("Vision models unavailable.");
+        }
+
+        MEMORY.push(
+            {
+                role: "user",
+                text: "[IMAGE] " + question
+            },
+            {
+                role: "model",
+                text: reply
+            }
+        );
+
+        saveMemory();
+
+        if (status) {
+            status.innerText = "J.A.R.V.I.S: " + reply;
+        }
+
+        speak(reply);
 
     } catch (e) {
 
-        status.innerText =
-            "J.A.R.V.I.S: ERROR - " + e.message;
+        if (status) {
+            status.innerText =
+                "J.A.R.V.I.S: ERROR - " + e.message;
+        }
 
         console.error("Vision Error:", e);
+
+    } finally {
+
+        isProcessing = false;
+
+        if (sendBtn) sendBtn.disabled = false;
+        if (camBtn) camBtn.disabled = false;
     }
 }
 
 
 /* =====================================================
-   13. VOICE RECOGNITION
+   15. VOICE RECOGNITION
    ===================================================== */
 
 const SR =
@@ -1307,6 +1417,8 @@ if (SR && micBtn) {
 
     micBtn.onclick = () => {
 
+        if (isProcessing) return;
+
         try {
 
             rec.start();
@@ -1328,7 +1440,7 @@ if (SR && micBtn) {
 
 
 /* =====================================================
-   14. SEND BUTTON
+   16. SEND BUTTON
    ===================================================== */
 
 if (sendBtn && input) {
@@ -1337,7 +1449,7 @@ if (sendBtn && input) {
 
         const message = input.value.trim();
 
-        if (!message) return;
+        if (!message || isProcessing) return;
 
         add("YOU: " + message, "user");
 
@@ -1345,7 +1457,6 @@ if (sendBtn && input) {
 
         askGemini(message);
     };
-
 }
 
 
@@ -1369,12 +1480,17 @@ if (input) {
 
 
 /* =====================================================
-   15. CLEAR MEMORY
+   17. CLEAR MEMORY
    ===================================================== */
 
 if (clearBtn) {
 
     clearBtn.onclick = () => {
+
+        if (isProcessing) {
+            alert("Please wait until the current request finishes.");
+            return;
+        }
 
         if (!confirm("Clear all J.A.R.V.I.S chat memory?")) {
             return;
@@ -1395,7 +1511,7 @@ if (clearBtn) {
 
 
 /* =====================================================
-   16. SYSTEM READY
+   18. SYSTEM READY
    ===================================================== */
 
 console.log(
@@ -1408,6 +1524,10 @@ console.log(
 
 console.log(
     "18 Free Tools Router: ACTIVE"
+);
+
+console.log(
+    "Mobile Speed Optimization: ACTIVE"
 );
 
 add(
