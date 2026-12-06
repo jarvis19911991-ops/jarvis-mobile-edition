@@ -132,7 +132,7 @@ function add(t,w){
     chat.appendChild(d);
     chat.scrollTop=chat.scrollHeight;
 }
-// ===== 7. TOOLS (THE HANDS) - 18 TOOLS =====
+
 // ================================================
 // J.A.R.V.I.S GROWTH OS
 // ADVANCED TOOL ROUTER - 18 FREE TOOLS
