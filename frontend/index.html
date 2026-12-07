@@ -141,7 +141,7 @@
 <body>
 
     <div class="hud-header">
-        <span>SYS: J.A.R.V.I.S. v2.0</span>
+        <span>SYS: J.A.R.V.I.S. v2.1</span>
         <span class="status-blink" id="sys-status">● STANDBY</span>
     </div>
 
@@ -155,10 +155,10 @@
     <div class="hud-terminal">
         <div class="terminal-text" id="output">
             > System ready.<br>
-            > Tap 'ACTIVATE MIC' once to enable continuous wake-word detection.<br>
-            > Say "JARVIS" anytime after activation.
+            > Tap 'ACTIVATE MIC' to enable voice commands.<br>
+            > Say "Jarvis open YouTube".
         </div>
-        <div class="hud-footer">VOICE PROTOCOL // WAKE WORD: "JARVIS"</div>
+        <div class="hud-footer">VOICE PROTOCOL // COMMAND READY</div>
     </div>
 
     <script>
@@ -166,7 +166,6 @@
         const coreBtn = document.getElementById('coreBtn');
         const sysStatus = document.getElementById('sys-status');
 
-        // Speech Recognition Setup
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
         let recognition;
         let isSystemActive = false;
@@ -175,7 +174,7 @@
             recognition = new SpeechRecognition();
             recognition.continuous = true;
             recognition.interimResults = false;
-            recognition.lang = 'en-IN'; // Understands Indian English & Telugu-mixed commands
+            recognition.lang = 'en-IN';
 
             recognition.onstart = function() {
                 sysStatus.innerText = "● LISTENING";
@@ -189,7 +188,6 @@
                 
                 logMessage(`You: "${transcript}"`);
 
-                // Check for Wake Word "jarvis"
                 if (transcript.includes("jarvis") || transcript.includes("జార్విస్")) {
                     handleCommand(transcript);
                 }
@@ -201,66 +199,53 @@
                 }
             };
 
-            // Automatically restart listening if it stops
             recognition.onend = function() {
                 if (isSystemActive) {
                     recognition.start();
                 }
             };
         } else {
-            logMessage("> Error: Speech Recognition not supported in this browser.");
+            logMessage("> Error: Speech Recognition not supported.");
         }
 
         function startJarvisSystem() {
             if (!isSystemActive && recognition) {
                 isSystemActive = true;
                 recognition.start();
-                speak("Jarvis voice protocol activated. I am listening, Sir.");
-                logMessage("> Wake-word listener active. Say 'Jarvis'...");
+                speak("Jarvis online. Ready for your command, Sir.");
+                logMessage("> Listening for commands...");
             }
         }
 
         function handleCommand(cmd) {
-            if (cmd.includes("time") || cmd.includes("టైం") || cmd.includes("సమయం")) {
+            // YouTube Open Command Check
+            if (cmd.includes("youtube") || cmd.includes("యూట్యూబ్")) {
+                const reply = "Opening YouTube for you, Sir.";
+                logMessage(`JARVIS: ${reply}`);
+                speak(reply);
+                setTimeout(() => {
+                    window.location.href = "https://www.youtube.com";
+                }, 1500);
+            } 
+            else if (cmd.includes("time") || cmd.includes("టైం") || cmd.includes("సమయం")) {
                 const now = new Date();
                 const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
                 const reply = `The current time is ${timeString}, Sir.`;
                 logMessage(`JARVIS: ${reply}`);
                 speak(reply);
             } 
-            else if (cmd.includes("telugu") || cmd.includes("తెలుగు")) {
-                const reply = "నమస్కారం సార్. నేను మీకు ఎలా సహాయపడగలను?";
-                logMessage(`JARVIS: ${reply}`);
-                speakTelugu(reply);
-            }
-            else if (cmd.includes("status") || cmd.includes("report")) {
-                const reply = "All systems are online and operating at 100 percent efficiency, Sir.";
-                logMessage(`JARVIS: ${reply}`);
-                speak(reply);
-            }
             else {
-                const reply = "Yes Sir, I am here. Ready for your command.";
+                const reply = "Yes Sir, I am listening.";
                 logMessage(`JARVIS: ${reply}`);
                 speak(reply);
             }
         }
 
-        // JARVIS English Voice
         function speak(text) {
             window.speechSynthesis.cancel();
             const utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = 'en-GB'; // British accent like movie JARVIS
+            utterance.lang = 'en-GB';
             utterance.pitch = 0.9;
-            utterance.rate = 1.0;
-            window.speechSynthesis.speak(utterance);
-        }
-
-        // JARVIS Telugu Voice
-        function speakTelugu(text) {
-            window.speechSynthesis.cancel();
-            const utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = 'te-IN';
-            utterance.pitch = 0.95;
             utterance.rate = 1.0;
             window.speechSynthesis.speak(utterance);
         }
