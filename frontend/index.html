@@ -1,90 +1,94 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>J.A.R.V.I.S | Personal AI</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<title>J.A.R.V.I.S FRIDY V6.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--c:#00f5ff;--bg:#02070c;--panel:#07151e}
+:root{--c:#00dfff}
 body{
- background:radial-gradient(circle at 50% 20%,#092735,#020609 65%);
+ background:radial-gradient(ellipse at center,#09275c,#020713 75%);
  color:var(--c);font-family:Orbitron,sans-serif;
- min-height:100vh;padding:15px;overflow-x:hidden;
+ min-height:100vh;padding:14px;
 }
-body:before{
- content:"";position:fixed;inset:0;pointer-events:none;
- background:linear-gradient(transparent 50%,#00ffff08 50%);
- background-size:100% 4px;z-index:5;
-}
-header{text-align:center;padding:15px 0}
-header h1{font-size:27px;letter-spacing:7px;text-shadow:0 0 20px var(--c)}
-header p{font-size:9px;letter-spacing:4px;margin-top:8px;opacity:.6}
-#clock{font-size:12px;margin-top:12px;color:#fff}
+header{text-align:center;padding:15px}
+header h1{font-size:30px;letter-spacing:6px;text-shadow:0 0 20px var(--c)}
+header p{font-size:10px;letter-spacing:4px;margin-top:8px}
+#clock{color:white;font-size:12px;margin-top:10px}
 .panel{
- border:1px solid #00f5ff55;background:#07151eaa;
- padding:15px;margin:14px 0;border-radius:5px;
- box-shadow:0 0 18px #00f5ff0c,inset 0 0 15px #00f5ff08;
+ background:#06152cdd;border:1px solid #008cff88;
+ box-shadow:0 0 15px #007bff33,inset 0 0 15px #007bff11;
+ border-radius:12px;padding:15px;margin:13px 0;
 }
-.core{width:190px;height:190px;margin:20px auto;position:relative}
-.ring{position:absolute;border:2px solid var(--c);border-radius:50%;
- inset:0;box-shadow:0 0 15px var(--c)}
+h2{font-size:12px;letter-spacing:3px;margin-bottom:13px}
+.core{
+ width:165px;height:165px;margin:20px auto;
+ position:relative;border-radius:50%;
+ display:flex;align-items:center;justify-content:center;
+}
+.ring{position:absolute;inset:0;border:3px solid var(--c);
+ border-radius:50%;box-shadow:0 0 20px var(--c)}
 .r1{border-top-color:transparent;animation:spin 4s linear infinite}
-.r2{inset:17px;border-bottom-color:transparent;
+.r2{inset:15px;border-bottom-color:transparent;
  animation:spin 3s linear infinite reverse}
-.r3{inset:35px;border-left-color:transparent;
- animation:spin 6s linear infinite}
+.r3{inset:32px;border-left-color:transparent;
+ animation:spin 5s linear infinite}
 .center{
- position:absolute;inset:65px;border-radius:50%;
+ width:38px;height:38px;border-radius:50%;
  background:var(--c);box-shadow:0 0 35px var(--c);
  animation:pulse 1.5s infinite
 }
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulse{50%{opacity:.3;transform:scale(.8)}}
-.core-label{text-align:center;font-size:12px;letter-spacing:4px}
-h2{font-size:12px;letter-spacing:3px;margin-bottom:13px}
-.row{display:flex;justify-content:space-between;gap:8px;
- font-size:11px;margin:12px 0;font-family:Rajdhani,sans-serif}
+@keyframes pulse{50%{opacity:.3;transform:scale(.7)}}
+.core-label{text-align:center;letter-spacing:3px;font-size:12px}
+.status{display:flex;justify-content:space-between;
+ margin:12px 0;font-family:Rajdhani;font-size:16px}
 .good{color:#00ff88}
-.bad{color:#ff4444}
-.chat{
- height:220px;overflow-y:auto;padding:10px;
- background:#02080d;border:1px solid #00f5ff33;
- font-family:Rajdhani,sans-serif;font-size:15px
-}
-.msg{padding:9px;margin:7px 0;border-left:2px solid var(--c);
- background:#00f5ff0c;overflow-wrap:anywhere}
-.user{border-color:white;color:white}
-.input-area{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
-input{
- flex:1;min-width:0;padding:12px;background:#02080d;
- border:1px solid var(--c);color:var(--c);outline:none;
- font-family:Rajdhani;font-size:16px
+.bad{color:#ff5555}
+select,input{
+ background:#020b1b;color:var(--c);
+ border:1px solid #00bfff;padding:12px;
+ width:100%;font-family:Rajdhani;font-size:16px;
+ border-radius:5px;outline:none
 }
 button{
- background:var(--c);color:#001014;border:0;
- padding:12px;font-family:Orbitron;font-weight:bold;
- cursor:pointer;font-size:10px
+ background:linear-gradient(120deg,#00c8ff,#006dff);
+ border:1px solid #42dcff;color:white;
+ padding:13px 10px;border-radius:7px;
+ font-family:Orbitron;font-size:10px;font-weight:bold;
+ cursor:pointer;
 }
 button:active{transform:scale(.96)}
-.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.actions button{padding:14px}
-.footer{text-align:center;font-size:9px;opacity:.4;padding:20px}
+.actions{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:10px
+}
+.actions button{min-height:48px}
+.chat{
+ height:190px;overflow-y:auto;background:#020a18;
+ border:1px solid #008cff66;padding:10px;
+ font-family:Rajdhani;font-size:16px;border-radius:6px
+}
+.msg{padding:9px;margin:7px 0;background:#06315a;
+ border-left:3px solid var(--c);overflow-wrap:anywhere}
+.user{border-color:white;color:white}
+.input-area{display:flex;gap:7px;margin-top:10px}
+.input-area input{flex:1;min-width:0}
+.footer{text-align:center;font-size:9px;padding:20px;opacity:.6}
 #lockScreen{
- position:fixed;inset:0;background:#02070c;
- z-index:20;display:flex;align-items:center;
+ position:fixed;inset:0;background:#020713;
+ z-index:10;display:flex;align-items:center;
  justify-content:center;padding:20px
 }
 .lockbox{width:100%;max-width:350px;text-align:center}
-.lockbox h1{font-size:25px;letter-spacing:5px;margin-bottom:12px}
-.lockbox p{font-size:10px;opacity:.65;margin:15px}
-.lockbox input{width:100%;text-align:center;margin:10px 0}
+.lockbox h1{font-size:27px;letter-spacing:5px}
+.lockbox p{margin:15px;font-size:11px}
+.lockbox input{margin:8px 0;text-align:center}
 .hidden{display:none!important}
 @media(min-width:700px){
- main{max-width:650px;margin:auto}
+ main{max-width:700px;margin:auto}
 }
 </style>
 </head>
@@ -94,183 +98,282 @@ button:active{transform:scale(.96)}
 <div id="lockScreen">
  <div class="lockbox">
   <h1>J.A.R.V.I.S</h1>
-  <p id="lockTitle">PERSONAL SECURITY SYSTEM</p>
-  <p id="lockInfo">INITIALIZE YOUR PERSONAL PIN</p>
+  <p>PERSONAL SECURITY SYSTEM</p>
+  <p id="lockInfo">CREATE YOUR PERSONAL PIN</p>
   <input id="pin" type="password" inputmode="numeric"
-   maxlength="8" placeholder="ENTER 6-8 DIGIT PIN">
+   maxlength="8" placeholder="ENTER PIN">
   <input id="confirmPin" type="password" inputmode="numeric"
    maxlength="8" placeholder="CONFIRM PIN">
-  <button onclick="unlock()">INITIALIZE / UNLOCK</button>
+  <button onclick="unlock()">UNLOCK SYSTEM</button>
   <p id="lockMessage"></p>
  </div>
 </div>
 
 <header>
  <h1>J.A.R.V.I.S</h1>
- <p>JUST A RATHER VERY INTELLIGENT SYSTEM</p>
- <div id="clock">SYSTEM TIME</div>
+ <p>PERSONAL ARTIFICIAL INTELLIGENCE</p>
+ <div id="clock"></div>
 </header>
 
 <main>
+
+<div class="panel" style="text-align:center">
  <div class="core">
   <div class="ring r1"></div>
   <div class="ring r2"></div>
   <div class="ring r3"></div>
   <div class="center"></div>
  </div>
- <div class="core-label">NEURAL CORE ACTIVE</div>
+ <div class="core-label">FRIDY V6.0</div>
+ <p style="font-size:11px;margin-top:10px;color:#00ff88">
+ ● ONLINE
+ </p>
+ <p style="font-size:12px;margin-top:8px">
+ HELLO! HOW CAN I HELP YOU?
+ </p>
+</div>
 
- <section class="panel">
-  <h2>◈ SYSTEM DIAGNOSTICS</h2>
-  <div class="row"><span>CORE STATUS</span><span class="good">ONLINE</span></div>
-  <div class="row"><span>INTERFACE</span><span class="good">ACTIVE</span></div>
-  <div class="row"><span>VOICE ENGINE</span><span id="voiceStatus">READY</span></div>
-  <div class="row"><span>AI CONNECTION</span><span class="bad">NOT CONNECTED</span></div>
-  <div class="row"><span>SECURITY</span><span class="good">PIN LOCK</span></div>
- </section>
+<section class="panel">
+ <h2>◈ SYSTEM STATUS</h2>
+ <div class="status"><span>CORE</span><span class="good">ONLINE</span></div>
+ <div class="status"><span>VOICE</span><span id="voiceStatus">READY</span></div>
+ <div class="status"><span>LANGUAGE</span><span id="langStatus">TELUGU</span></div>
+ <div class="status"><span>AI BRAIN</span><span class="bad">NOT CONNECTED</span></div>
+</section>
 
- <section class="panel">
-  <h2>◈ COMMAND CENTER</h2>
-  <div class="actions">
-   <button onclick="speak('All systems are operational')">SYSTEM CHECK</button>
-   <button onclick="startVoice()">VOICE MODE</button>
-   <button onclick="speak('I am listening')">SPEAK</button>
-   <button onclick="clearChat()">CLEAR CHAT</button>
-   <button onclick="lockSystem()">LOCK SYSTEM</button>
-   <button onclick="toggleTheme()">CHANGE COLOR</button>
-  </div>
- </section>
+<section class="panel">
+ <h2>◈ LANGUAGE CONTROL</h2>
+ <select id="language" onchange="changeLanguage()">
+  <option value="te-IN">తెలుగు (TELUGU)</option>
+  <option value="en-IN">English (ENGLISH)</option>
+ </select>
+</section>
 
- <section class="panel">
-  <h2>◈ JARVIS INTERFACE</h2>
-  <div class="chat" id="chat">
-   <div class="msg">J.A.R.V.I.S: Good day, sir. Personal interface initialized.</div>
-  </div>
-  <div class="input-area">
-   <input id="message" placeholder="Give me a command..."
-    onkeydown="if(event.key==='Enter')sendMessage()">
-   <button onclick="sendMessage()">SEND</button>
-  </div>
- </section>
-
- <div class="footer">
-  PERSONAL AI INTERFACE • VERSION 2.0<br>
-  AUTHORIZED USER ACCESS ONLY
+<section class="panel">
+ <h2>◈ COMMAND CENTER</h2>
+ <div class="actions">
+  <button onclick="startVoice()">🎙 VOICE MODE</button>
+  <button onclick="systemCheck()">SYSTEM CHECK</button>
+  <button onclick="greet()">SPEAK</button>
+  <button onclick="clearChat()">CLEAR CHAT</button>
+  <button onclick="lockSystem()">LOCK SYSTEM</button>
+  <button onclick="toggleTheme()">CHANGE COLOR</button>
  </div>
+</section>
+
+<section class="panel">
+ <h2>◈ FRIDY AI INTERFACE</h2>
+ <div class="chat" id="chat">
+  <div class="msg">FRIDY: నమస్కారం! నేను నీ JARVIS Assistant.</div>
+ </div>
+ <div class="input-area">
+  <input id="message" placeholder="Type your command..."
+   onkeydown="if(event.key==='Enter')sendMessage()">
+  <button onclick="sendMessage()">SEND</button>
+ </div>
+</section>
+
+<div class="footer">
+ J.A.R.V.I.S FRIDY V6.0<br>
+ PERSONAL AI • TELUGU • ENGLISH
+</div>
 </main>
 
 <script>
-const lockScreen=document.getElementById("lockScreen");
-const pinInput=document.getElementById("pin");
-const confirmInput=document.getElementById("confirmPin");
-const lockMessage=document.getElementById("lockMessage");
+
+const $=id=>document.getElementById(id);
+
+let recognition=null;
+let colorIndex=0;
 
 function unlock(){
+ const pin=$("pin").value;
+ const confirm=$("confirmPin").value;
  const saved=localStorage.getItem("jarvis_pin");
- const pin=pinInput.value;
 
  if(!saved){
   if(pin.length<6){
-   lockMessage.textContent="PIN MUST BE AT LEAST 6 CHARACTERS";
+   $("lockMessage").textContent="PIN MINIMUM 6 CHARACTERS";
    return;
   }
-  if(pin!==confirmInput.value){
-   lockMessage.textContent="PINS DO NOT MATCH";
+  if(pin!==confirm){
+   $("lockMessage").textContent="PIN NOT MATCHED";
    return;
   }
   localStorage.setItem("jarvis_pin",pin);
   openSystem();
  }else{
-  if(pin===saved) openSystem();
-  else lockMessage.textContent="ACCESS DENIED";
+  if(pin===saved)openSystem();
+  else $("lockMessage").textContent="ACCESS DENIED";
  }
 }
+
 function openSystem(){
- lockScreen.classList.add("hidden");
- pinInput.value="";
- confirmInput.value="";
+ $("lockScreen").classList.add("hidden");
+ $("pin").value="";
+ $("confirmPin").value="";
 }
+
 if(localStorage.getItem("jarvis_pin")){
- document.getElementById("lockTitle").textContent="WELCOME BACK";
- document.getElementById("lockInfo").textContent="ENTER YOUR PERSONAL PIN";
- confirmInput.classList.add("hidden");
+ $("lockInfo").textContent="ENTER YOUR PERSONAL PIN";
+ $("confirmPin").classList.add("hidden");
 }
+
 function lockSystem(){
- lockScreen.classList.remove("hidden");
- document.getElementById("lockTitle").textContent="SYSTEM LOCKED";
- document.getElementById("lockInfo").textContent="ENTER YOUR PERSONAL PIN";
- confirmInput.classList.add("hidden");
+ if(recognition)recognition.stop();
+ $("lockScreen").classList.remove("hidden");
+ $("lockInfo").textContent="SYSTEM LOCKED - ENTER PIN";
+ $("confirmPin").classList.add("hidden");
+ $("pin").value="";
 }
+
+function changeLanguage(){
+ const lang=$("language").value;
+ $("langStatus").textContent=lang==="te-IN"?"TELUGU":"ENGLISH";
+ $("message").placeholder=lang==="te-IN"?
+ "మీ ఆదేశం ఇవ్వండి...":"Give me a command...";
+}
+
+function speak(text){
+ if(!window.speechSynthesis)return;
+ speechSynthesis.cancel();
+
+ const msg=new SpeechSynthesisUtterance(text);
+ msg.lang=$("language").value;
+ msg.rate=.9;
+ msg.pitch=1;
+ speechSynthesis.speak(msg);
+}
+
+function greet(){
+ const lang=$("language").value;
+ speak(lang==="te-IN"?
+ "నమస్కారం భరత్! నేను నీ జార్విస్. నీకు ఎలా సహాయం చేయాలి?":
+ "Hello sir! I am FRIDY. How can I help you today?");
+}
+
 function addMessage(text,type){
- const chat=document.getElementById("chat");
  const msg=document.createElement("div");
- msg.className="msg "+type;
- msg.textContent=(type==="user"?"YOU: ":"J.A.R.V.I.S: ")+text;
- chat.appendChild(msg);
- chat.scrollTop=chat.scrollHeight;
+ msg.className="msg "+(type||"");
+ msg.textContent=(type==="user"?"YOU: ":"FRIDY: ")+text;
+ $("chat").appendChild(msg);
+ $("chat").scrollTop=$("chat").scrollHeight;
 }
+
 function sendMessage(){
- const input=document.getElementById("message");
+ const input=$("message");
  const text=input.value.trim();
  if(!text)return;
+
  addMessage(text,"user");
  input.value="";
+
+ const lang=$("language").value;
  const lower=text.toLowerCase();
- let reply="I received your command. Connect an AI backend to enable advanced intelligence.";
- if(lower.includes("hello")||lower.includes("hi"))
-  reply="Hello sir. JARVIS is ready.";
- else if(lower.includes("time"))
-  reply="Current time: "+new Date().toLocaleTimeString();
- else if(lower.includes("date"))
-  reply="Today is "+new Date().toDateString();
- else if(lower.includes("who are you"))
-  reply="I am J.A.R.V.I.S, your personal assistant interface.";
- else if(lower.includes("status"))
-  reply="My interface is active. External AI is not connected.";
- else if(lower.includes("help"))
-  reply="You can use voice mode, system check, and chat commands.";
- setTimeout(()=>addMessage(reply,""),300);
+ let reply="";
+
+ if(lang==="te-IN"){
+  if(/హలో|హాయ్|నమస్కారం|hello|hi/.test(lower))
+   reply="నమస్కారం భరత్! నేను నీ JARVIS. ఎలా సహాయం చేయాలి?";
+  else if(/సమయం|టైమ్|time/.test(lower))
+   reply="ప్రస్తుత సమయం "+new Date().toLocaleTimeString("te-IN");
+  else if(/తేదీ|డేట్|date/.test(lower))
+   reply="ఈ రోజు "+new Date().toLocaleDateString("te-IN");
+  else if(/నీ పేరు|ఎవరు నువ్వు/.test(lower))
+   reply="నా పేరు FRIDY. నేను నీ వ్యక్తిగత AI Assistant interface.";
+  else if(/స్టేటస్|స్థితి/.test(lower))
+   reply="నా సిస్టమ్ ఆన్‌లైన్‌లో ఉంది. కానీ External AI ఇంకా కనెక్ట్ కాలేదు.";
+  else if(/ధన్యవాదాలు/.test(lower))
+   reply="నీకు సహాయం చేయడం నాకు సంతోషం భరత్!";
+  else
+   reply="నీ ఆదేశం అందింది. పూర్తి సమాధానాల కోసం AI Brain కనెక్ట్ చేయాలి.";
+ }else{
+  if(lower.includes("hello")||lower.includes("hi"))
+   reply="Hello sir! FRIDY is ready to assist you.";
+  else if(lower.includes("time"))
+   reply="Current time is "+new Date().toLocaleTimeString();
+  else if(lower.includes("date"))
+   reply="Today's date is "+new Date().toDateString();
+  else if(lower.includes("your name")||lower.includes("who are you"))
+   reply="I am FRIDY, your personal JARVIS interface.";
+  else if(lower.includes("status"))
+   reply="All interface systems are online. External AI is not connected.";
+  else if(lower.includes("thank"))
+   reply="Always happy to help you, sir!";
+  else
+   reply="Command received, sir. Connect an AI Brain for intelligent answers.";
+ }
+
+ setTimeout(()=>{
+  addMessage(reply,"");
+  speak(reply);
+ },300);
 }
-function speak(text){
- if(!("speechSynthesis" in window))return;
- speechSynthesis.cancel();
- const speech=new SpeechSynthesisUtterance(text);
- speech.lang="en-US";
- speech.rate=0.9;
- speechSynthesis.speak(speech);
-}
+
 function startVoice(){
- const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!Recognition){
-  addMessage("Voice recognition is not supported in this browser.","");
+ const SpeechRecognition=
+ window.SpeechRecognition||window.webkitSpeechRecognition;
+
+ if(!SpeechRecognition){
+  addMessage("Voice recognition is not supported. Try Chrome.","");
   return;
  }
- const recognition=new Recognition();
- recognition.lang="en-US";
- recognition.onstart=()=>document.getElementById("voiceStatus").textContent="LISTENING";
- recognition.onend=()=>document.getElementById("voiceStatus").textContent="READY";
+
+ if(recognition)recognition.stop();
+
+ recognition=new SpeechRecognition();
+ recognition.lang=$("language").value;
+ recognition.continuous=false;
+ recognition.interimResults=false;
+
+ recognition.onstart=()=>{
+  $("voiceStatus").textContent="LISTENING";
+  $("voiceStatus").className="good";
+ };
+
  recognition.onresult=e=>{
-  document.getElementById("message").value=e.results[0][0].transcript;
+  $("message").value=e.results[0][0].transcript;
   sendMessage();
  };
+
+ recognition.onerror=e=>{
+  addMessage("Voice error: "+e.error,"");
+ };
+
+ recognition.onend=()=>{
+  $("voiceStatus").textContent="READY";
+ };
+
  recognition.start();
 }
-function clearChat(){
- document.getElementById("chat").innerHTML="";
- addMessage("Chat memory cleared from this screen.","");
+
+function systemCheck(){
+ const lang=$("language").value;
+ const msg=lang==="te-IN"?
+ "సిస్టమ్ చెక్ పూర్తయింది. ఇంటర్‌ఫేస్ పనిచేస్తోంది. AI కనెక్షన్ ఇంకా లేదు.":
+ "System check complete. Interface is operational. AI connection is pending.";
+ addMessage(msg,"");
+ speak(msg);
 }
-let colorIndex=0;
+
+function clearChat(){
+ $("chat").innerHTML="";
+ addMessage("New conversation started.","");
+}
+
 function toggleTheme(){
- const colors=["#00f5ff","#00ff88","#b56cff","#ff9d00"];
+ const colors=["#00dfff","#00ff88","#b56cff","#ff9900"];
  colorIndex=(colorIndex+1)%colors.length;
  document.documentElement.style.setProperty("--c",colors[colorIndex]);
 }
+
 function updateClock(){
- document.getElementById("clock").textContent=
- new Date().toLocaleString();
+ $("clock").textContent=new Date().toLocaleString();
 }
+
 setInterval(updateClock,1000);
 updateClock();
+
 </script>
 </body>
 </html>
