@@ -1,67 +1,276 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>J.A.R.V.I.S</title>
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>J.A.R.V.I.S | Personal AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--c:#00f5ff;--bg:#02070c;--panel:#07151e}
+body{
+ background:radial-gradient(circle at 50% 20%,#092735,#020609 65%);
+ color:var(--c);font-family:Orbitron,sans-serif;
+ min-height:100vh;padding:15px;overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;
+ background:linear-gradient(transparent 50%,#00ffff08 50%);
+ background-size:100% 4px;z-index:5;
+}
+header{text-align:center;padding:15px 0}
+header h1{font-size:27px;letter-spacing:7px;text-shadow:0 0 20px var(--c)}
+header p{font-size:9px;letter-spacing:4px;margin-top:8px;opacity:.6}
+#clock{font-size:12px;margin-top:12px;color:#fff}
+.panel{
+ border:1px solid #00f5ff55;background:#07151eaa;
+ padding:15px;margin:14px 0;border-radius:5px;
+ box-shadow:0 0 18px #00f5ff0c,inset 0 0 15px #00f5ff08;
+}
+.core{width:190px;height:190px;margin:20px auto;position:relative}
+.ring{position:absolute;border:2px solid var(--c);border-radius:50%;
+ inset:0;box-shadow:0 0 15px var(--c)}
+.r1{border-top-color:transparent;animation:spin 4s linear infinite}
+.r2{inset:17px;border-bottom-color:transparent;
+ animation:spin 3s linear infinite reverse}
+.r3{inset:35px;border-left-color:transparent;
+ animation:spin 6s linear infinite}
+.center{
+ position:absolute;inset:65px;border-radius:50%;
+ background:var(--c);box-shadow:0 0 35px var(--c);
+ animation:pulse 1.5s infinite
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{opacity:.3;transform:scale(.8)}}
+.core-label{text-align:center;font-size:12px;letter-spacing:4px}
+h2{font-size:12px;letter-spacing:3px;margin-bottom:13px}
+.row{display:flex;justify-content:space-between;gap:8px;
+ font-size:11px;margin:12px 0;font-family:Rajdhani,sans-serif}
+.good{color:#00ff88}
+.bad{color:#ff4444}
+.chat{
+ height:220px;overflow-y:auto;padding:10px;
+ background:#02080d;border:1px solid #00f5ff33;
+ font-family:Rajdhani,sans-serif;font-size:15px
+}
+.msg{padding:9px;margin:7px 0;border-left:2px solid var(--c);
+ background:#00f5ff0c;overflow-wrap:anywhere}
+.user{border-color:white;color:white}
+.input-area{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
+input{
+ flex:1;min-width:0;padding:12px;background:#02080d;
+ border:1px solid var(--c);color:var(--c);outline:none;
+ font-family:Rajdhani;font-size:16px
+}
+button{
+ background:var(--c);color:#001014;border:0;
+ padding:12px;font-family:Orbitron;font-weight:bold;
+ cursor:pointer;font-size:10px
+}
+button:active{transform:scale(.96)}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.actions button{padding:14px}
+.footer{text-align:center;font-size:9px;opacity:.4;padding:20px}
+#lockScreen{
+ position:fixed;inset:0;background:#02070c;
+ z-index:20;display:flex;align-items:center;
+ justify-content:center;padding:20px
+}
+.lockbox{width:100%;max-width:350px;text-align:center}
+.lockbox h1{font-size:25px;letter-spacing:5px;margin-bottom:12px}
+.lockbox p{font-size:10px;opacity:.65;margin:15px}
+.lockbox input{width:100%;text-align:center;margin:10px 0}
+.hidden{display:none!important}
+@media(min-width:700px){
+ main{max-width:650px;margin:auto}
+}
+</style>
 </head>
+
 <body>
 
+<div id="lockScreen">
+ <div class="lockbox">
+  <h1>J.A.R.V.I.S</h1>
+  <p id="lockTitle">PERSONAL SECURITY SYSTEM</p>
+  <p id="lockInfo">INITIALIZE YOUR PERSONAL PIN</p>
+  <input id="pin" type="password" inputmode="numeric"
+   maxlength="8" placeholder="ENTER 6-8 DIGIT PIN">
+  <input id="confirmPin" type="password" inputmode="numeric"
+   maxlength="8" placeholder="CONFIRM PIN">
+  <button onclick="unlock()">INITIALIZE / UNLOCK</button>
+  <p id="lockMessage"></p>
+ </div>
+</div>
+
 <header>
-<h1>J.A.R.V.I.S</h1>
-<p>PERSONAL AI ASSISTANT</p>
+ <h1>J.A.R.V.I.S</h1>
+ <p>JUST A RATHER VERY INTELLIGENT SYSTEM</p>
+ <div id="clock">SYSTEM TIME</div>
 </header>
 
-<div class="core">
-<div class="ring r1"></div>
-<div class="ring r2"></div>
-<div class="center"></div>
-</div>
+<main>
+ <div class="core">
+  <div class="ring r1"></div>
+  <div class="ring r2"></div>
+  <div class="ring r3"></div>
+  <div class="center"></div>
+ </div>
+ <div class="core-label">NEURAL CORE ACTIVE</div>
 
-<p class="core-text">SYSTEM READY</p>
+ <section class="panel">
+  <h2>◈ SYSTEM DIAGNOSTICS</h2>
+  <div class="row"><span>CORE STATUS</span><span class="good">ONLINE</span></div>
+  <div class="row"><span>INTERFACE</span><span class="good">ACTIVE</span></div>
+  <div class="row"><span>VOICE ENGINE</span><span id="voiceStatus">READY</span></div>
+  <div class="row"><span>AI CONNECTION</span><span class="bad">NOT CONNECTED</span></div>
+  <div class="row"><span>SECURITY</span><span class="good">PIN LOCK</span></div>
+ </section>
 
-<div class="status">
-<h2>SYSTEM DIAGNOSTICS</h2>
+ <section class="panel">
+  <h2>◈ COMMAND CENTER</h2>
+  <div class="actions">
+   <button onclick="speak('All systems are operational')">SYSTEM CHECK</button>
+   <button onclick="startVoice()">VOICE MODE</button>
+   <button onclick="speak('I am listening')">SPEAK</button>
+   <button onclick="clearChat()">CLEAR CHAT</button>
+   <button onclick="lockSystem()">LOCK SYSTEM</button>
+   <button onclick="toggleTheme()">CHANGE COLOR</button>
+  </div>
+ </section>
 
-<div class="row">
-<span>AI ENGINE</span>
-<b class="on">● OPERATIONAL</b>
-</div>
+ <section class="panel">
+  <h2>◈ JARVIS INTERFACE</h2>
+  <div class="chat" id="chat">
+   <div class="msg">J.A.R.V.I.S: Good day, sir. Personal interface initialized.</div>
+  </div>
+  <div class="input-area">
+   <input id="message" placeholder="Give me a command..."
+    onkeydown="if(event.key==='Enter')sendMessage()">
+   <button onclick="sendMessage()">SEND</button>
+  </div>
+ </section>
 
-<div class="row">
-<span>CONNECTION</span>
-<b class="on">● ONLINE</b>
-</div>
+ <div class="footer">
+  PERSONAL AI INTERFACE • VERSION 2.0<br>
+  AUTHORIZED USER ACCESS ONLY
+ </div>
+</main>
 
-<div class="row">
-<span>VOICE INTERFACE</span>
-<b class="on">● READY</b>
-</div>
+<script>
+const lockScreen=document.getElementById("lockScreen");
+const pinInput=document.getElementById("pin");
+const confirmInput=document.getElementById("confirmPin");
+const lockMessage=document.getElementById("lockMessage");
 
-<div class="row">
-<span>LONG-TERM MEMORY</span>
-<b class="on">● ACTIVE</b>
-</div>
-</div>
+function unlock(){
+ const saved=localStorage.getItem("jarvis_pin");
+ const pin=pinInput.value;
 
-<div class="chat" id="chat"></div>
-
-<div class="input-area">
-<input id="msg" placeholder="Enter a command for J.A.R.V.I.S...">
-
-<button id="send">EXECUTE</button>
-
-<button id="mic-btn" aria-label="Activate voice input">🎙️</button>
-
-<button id="cam-btn" aria-label="Analyze image">📷</button>
-
-<button id="clear-btn">CLEAR MEMORY</button>
-
-<input id="img-input" type="file" accept="image/*" style="display:none">
-</div>
-
-<script src="script.js"></script>
-
+ if(!saved){
+  if(pin.length<6){
+   lockMessage.textContent="PIN MUST BE AT LEAST 6 CHARACTERS";
+   return;
+  }
+  if(pin!==confirmInput.value){
+   lockMessage.textContent="PINS DO NOT MATCH";
+   return;
+  }
+  localStorage.setItem("jarvis_pin",pin);
+  openSystem();
+ }else{
+  if(pin===saved) openSystem();
+  else lockMessage.textContent="ACCESS DENIED";
+ }
+}
+function openSystem(){
+ lockScreen.classList.add("hidden");
+ pinInput.value="";
+ confirmInput.value="";
+}
+if(localStorage.getItem("jarvis_pin")){
+ document.getElementById("lockTitle").textContent="WELCOME BACK";
+ document.getElementById("lockInfo").textContent="ENTER YOUR PERSONAL PIN";
+ confirmInput.classList.add("hidden");
+}
+function lockSystem(){
+ lockScreen.classList.remove("hidden");
+ document.getElementById("lockTitle").textContent="SYSTEM LOCKED";
+ document.getElementById("lockInfo").textContent="ENTER YOUR PERSONAL PIN";
+ confirmInput.classList.add("hidden");
+}
+function addMessage(text,type){
+ const chat=document.getElementById("chat");
+ const msg=document.createElement("div");
+ msg.className="msg "+type;
+ msg.textContent=(type==="user"?"YOU: ":"J.A.R.V.I.S: ")+text;
+ chat.appendChild(msg);
+ chat.scrollTop=chat.scrollHeight;
+}
+function sendMessage(){
+ const input=document.getElementById("message");
+ const text=input.value.trim();
+ if(!text)return;
+ addMessage(text,"user");
+ input.value="";
+ const lower=text.toLowerCase();
+ let reply="I received your command. Connect an AI backend to enable advanced intelligence.";
+ if(lower.includes("hello")||lower.includes("hi"))
+  reply="Hello sir. JARVIS is ready.";
+ else if(lower.includes("time"))
+  reply="Current time: "+new Date().toLocaleTimeString();
+ else if(lower.includes("date"))
+  reply="Today is "+new Date().toDateString();
+ else if(lower.includes("who are you"))
+  reply="I am J.A.R.V.I.S, your personal assistant interface.";
+ else if(lower.includes("status"))
+  reply="My interface is active. External AI is not connected.";
+ else if(lower.includes("help"))
+  reply="You can use voice mode, system check, and chat commands.";
+ setTimeout(()=>addMessage(reply,""),300);
+}
+function speak(text){
+ if(!("speechSynthesis" in window))return;
+ speechSynthesis.cancel();
+ const speech=new SpeechSynthesisUtterance(text);
+ speech.lang="en-US";
+ speech.rate=0.9;
+ speechSynthesis.speak(speech);
+}
+function startVoice(){
+ const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Recognition){
+  addMessage("Voice recognition is not supported in this browser.","");
+  return;
+ }
+ const recognition=new Recognition();
+ recognition.lang="en-US";
+ recognition.onstart=()=>document.getElementById("voiceStatus").textContent="LISTENING";
+ recognition.onend=()=>document.getElementById("voiceStatus").textContent="READY";
+ recognition.onresult=e=>{
+  document.getElementById("message").value=e.results[0][0].transcript;
+  sendMessage();
+ };
+ recognition.start();
+}
+function clearChat(){
+ document.getElementById("chat").innerHTML="";
+ addMessage("Chat memory cleared from this screen.","");
+}
+let colorIndex=0;
+function toggleTheme(){
+ const colors=["#00f5ff","#00ff88","#b56cff","#ff9d00"];
+ colorIndex=(colorIndex+1)%colors.length;
+ document.documentElement.style.setProperty("--c",colors[colorIndex]);
+}
+function updateClock(){
+ document.getElementById("clock").textContent=
+ new Date().toLocaleString();
+}
+setInterval(updateClock,1000);
+updateClock();
+</script>
 </body>
 </html>
