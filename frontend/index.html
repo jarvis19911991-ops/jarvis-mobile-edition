@@ -1,149 +1,275 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>J.A.R.V.I.S FRIDY V6.0</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J.A.R.V.I.S. VOICE SYSTEM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', Courier, monospace;
+        }
 
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--c:#00dfff}
-body{
- background:radial-gradient(ellipse at center,#09275c,#020713 75%);
- color:var(--c);font-family:Orbitron,sans-serif;
- min-height:100vh;padding:14px;
-}
-header{text-align:center;padding:15px}
-header h1{font-size:30px;letter-spacing:6px;text-shadow:0 0 20px var(--c)}
-header p{font-size:10px;letter-spacing:4px;margin-top:8px}
-#clock{color:white;font-size:12px;margin-top:10px}
-.panel{
- background:#06152cdd;border:1px solid #008cff88;
- box-shadow:0 0 15px #007bff33,inset 0 0 15px #007bff11;
- border-radius:12px;padding:15px;margin:13px 0;
-}
-h2{font-size:12px;letter-spacing:3px;margin-bottom:13px}
-.core{
- width:165px;height:165px;margin:20px auto;
- position:relative;border-radius:50%;
- display:flex;align-items:center;justify-content:center;
-}
-.ring{position:absolute;inset:0;border:3px solid var(--c);
- border-radius:50%;box-shadow:0 0 20px var(--c)}
-.r1{border-top-color:transparent;animation:spin 4s linear infinite}
-.r2{inset:15px;border-bottom-color:transparent;
- animation:spin 3s linear infinite reverse}
-.r3{inset:32px;border-left-color:transparent;
- animation:spin 5s linear infinite}
-.center{
- width:38px;height:38px;border-radius:50%;
- background:var(--c);box-shadow:0 0 35px var(--c);
- animation:pulse 1.5s infinite
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulse{50%{opacity:.3;transform:scale(.7)}}
-.core-label{text-align:center;letter-spacing:3px;font-size:12px}
-.status{display:flex;justify-content:space-between;
- margin:12px 0;font-family:Rajdhani;font-size:16px}
-.good{color:#00ff88}
-.bad{color:#ff5555}
-select,input{
- background:#020b1b;color:var(--c);
- border:1px solid #00bfff;padding:12px;
- width:100%;font-family:Rajdhani;font-size:16px;
- border-radius:5px;outline:none
-}
-button{
- background:linear-gradient(120deg,#00c8ff,#006dff);
- border:1px solid #42dcff;color:white;
- padding:13px 10px;border-radius:7px;
- font-family:Orbitron;font-size:10px;font-weight:bold;
- cursor:pointer;
-}
-button:active{transform:scale(.96)}
-.actions{
- display:grid;grid-template-columns:repeat(2,1fr);gap:10px
-}
-.actions button{min-height:48px}
-.chat{
- height:190px;overflow-y:auto;background:#020a18;
- border:1px solid #008cff66;padding:10px;
- font-family:Rajdhani;font-size:16px;border-radius:6px
-}
-.msg{padding:9px;margin:7px 0;background:#06315a;
- border-left:3px solid var(--c);overflow-wrap:anywhere}
-.user{border-color:white;color:white}
-.input-area{display:flex;gap:7px;margin-top:10px}
-.input-area input{flex:1;min-width:0}
-.footer{text-align:center;font-size:9px;padding:20px;opacity:.6}
-#lockScreen{
- position:fixed;inset:0;background:#020713;
- z-index:10;display:flex;align-items:center;
- justify-content:center;padding:20px
-}
-.lockbox{width:100%;max-width:350px;text-align:center}
-.lockbox h1{font-size:27px;letter-spacing:5px}
-.lockbox p{margin:15px;font-size:11px}
-.lockbox input{margin:8px 0;text-align:center}
-.hidden{display:none!important}
-@media(min-width:700px){
- main{max-width:700px;margin:auto}
-}
-</style>
+        body {
+            background-color: #020813;
+            color: #00f3ff;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            overflow: hidden;
+            padding: 20px;
+            background-image: radial-gradient(circle at center, #061c36 0%, #020813 70%);
+        }
+
+        .hud-header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(0, 243, 255, 0.3);
+            padding-bottom: 10px;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .status-blink {
+            animation: blink 1.5s infinite;
+            color: #00ff88;
+        }
+
+        .core-container {
+            position: relative;
+            width: 260px;
+            height: 260px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid transparent;
+        }
+
+        .ring-1 {
+            width: 250px;
+            height: 250px;
+            border-top: 3px solid #00f3ff;
+            border-bottom: 3px solid #00f3ff;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+            animation: spin 8s linear infinite;
+        }
+
+        .ring-2 {
+            width: 200px;
+            height: 200px;
+            border-left: 4px dashed #00a8ff;
+            border-right: 4px dashed #00a8ff;
+            animation: spinReverse 6s linear infinite;
+        }
+
+        .ring-3 {
+            width: 150px;
+            height: 150px;
+            border: 2px solid rgba(0, 243, 255, 0.6);
+            box-shadow: inset 0 0 25px rgba(0, 243, 255, 0.5);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .core-center {
+            width: 95px;
+            height: 95px;
+            background: radial-gradient(circle, #00f3ff 0%, #0051ff 80%);
+            border-radius: 50%;
+            box-shadow: 0 0 40px #00f3ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #020813;
+            font-weight: bold;
+            font-size: 13px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            z-index: 10;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .listening-active {
+            box-shadow: 0 0 60px #00ff88, inset 0 0 20px #ffffff;
+            background: radial-gradient(circle, #00ff88 0%, #00a8ff 80%);
+        }
+
+        .hud-terminal {
+            width: 100%;
+            max-width: 400px;
+            height: 160px;
+            border: 1px solid rgba(0, 243, 255, 0.4);
+            background: rgba(0, 20, 40, 0.7);
+            padding: 12px;
+            border-radius: 5px;
+            box-shadow: inset 0 0 15px rgba(0, 243, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .terminal-text {
+            font-size: 13px;
+            line-height: 1.5;
+            overflow-y: auto;
+            color: #b8faff;
+        }
+
+        .hud-footer {
+            font-size: 10px;
+            color: rgba(0, 243, 255, 0.6);
+            text-align: center;
+            letter-spacing: 1.5px;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes spinReverse { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.06); opacity: 1; } }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    </style>
 </head>
-
 <body>
 
-<div id="lockScreen">
- <div class="lockbox">
-  <h1>J.A.R.V.I.S</h1>
-  <p>PERSONAL SECURITY SYSTEM</p>
-  <p id="lockInfo">CREATE YOUR PERSONAL PIN</p>
-  <input id="pin" type="password" inputmode="numeric"
-   maxlength="8" placeholder="ENTER PIN">
-  <input id="confirmPin" type="password" inputmode="numeric"
-   maxlength="8" placeholder="CONFIRM PIN">
-  <button onclick="unlock()">UNLOCK SYSTEM</button>
-  <p id="lockMessage"></p>
- </div>
-</div>
+    <div class="hud-header">
+        <span>SYS: J.A.R.V.I.S. v2.0</span>
+        <span class="status-blink" id="sys-status">● STANDBY</span>
+    </div>
 
-<header>
- <h1>J.A.R.V.I.S</h1>
- <p>PERSONAL ARTIFICIAL INTELLIGENCE</p>
- <div id="clock"></div>
-</header>
+    <div class="core-container">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+        <div class="core-center" id="coreBtn" onclick="startJarvisSystem()">ACTIVATE<br>MIC</div>
+    </div>
 
-<main>
+    <div class="hud-terminal">
+        <div class="terminal-text" id="output">
+            > System ready.<br>
+            > Tap 'ACTIVATE MIC' once to enable continuous wake-word detection.<br>
+            > Say "JARVIS" anytime after activation.
+        </div>
+        <div class="hud-footer">VOICE PROTOCOL // WAKE WORD: "JARVIS"</div>
+    </div>
 
-<div class="panel" style="text-align:center">
- <div class="core">
-  <div class="ring r1"></div>
-  <div class="ring r2"></div>
-  <div class="ring r3"></div>
-  <div class="center"></div>
- </div>
- <div class="core-label">FRIDY V6.0</div>
- <p style="font-size:11px;margin-top:10px;color:#00ff88">
- ● ONLINE
- </p>
- <p style="font-size:12px;margin-top:8px">
- HELLO! HOW CAN I HELP YOU?
- </p>
-</div>
+    <script>
+        const output = document.getElementById('output');
+        const coreBtn = document.getElementById('coreBtn');
+        const sysStatus = document.getElementById('sys-status');
 
-<section class="panel">
- <h2>◈ SYSTEM STATUS</h2>
- <div class="status"><span>CORE</span><span class="good">ONLINE</span></div>
- <div class="status"><span>VOICE</span><span id="voiceStatus">READY</span></div>
- <div class="status"><span>LANGUAGE</span><span id="langStatus">TELUGU</span></div>
- <div class="status"><span>AI BRAIN</span><span class="bad">NOT CONNECTED</span></div>
-</section>
+        // Speech Recognition Setup
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let recognition;
+        let isSystemActive = false;
 
-<section class="panel">
- <h2>◈ LANGUAGE CONTROL</h2>
- <select id="language" onchange="changeLanguage()">
-  <option value="te-IN">తెలుగు (TELUGU)</option>
-  <option value="en-IN">English (ENGLISH)</option>
- </select>
+        if (SpeechRecognition) {
+            recognition = new SpeechRecognition();
+            recognition.continuous = true;
+            recognition.interimResults = false;
+            recognition.lang = 'en-IN'; // Understands Indian English & Telugu-mixed commands
+
+            recognition.onstart = function() {
+                sysStatus.innerText = "● LISTENING";
+                coreBtn.classList.add('listening-active');
+                coreBtn.innerHTML = "J.A.R.V.I.S";
+            };
+
+            recognition.onresult = function(event) {
+                const last = event.results.length - 1;
+                const transcript = event.results[last][0].transcript.trim().toLowerCase();
+                
+                logMessage(`You: "${transcript}"`);
+
+                // Check for Wake Word "jarvis"
+                if (transcript.includes("jarvis") || transcript.includes("జార్విస్")) {
+                    handleCommand(transcript);
+                }
+            };
+
+            recognition.onerror = function(event) {
+                if (event.error !== 'no-speech') {
+                    logMessage(`> Error: ${event.error}`);
+                }
+            };
+
+            // Automatically restart listening if it stops
+            recognition.onend = function() {
+                if (isSystemActive) {
+                    recognition.start();
+                }
+            };
+        } else {
+            logMessage("> Error: Speech Recognition not supported in this browser.");
+        }
+
+        function startJarvisSystem() {
+            if (!isSystemActive && recognition) {
+                isSystemActive = true;
+                recognition.start();
+                speak("Jarvis voice protocol activated. I am listening, Sir.");
+                logMessage("> Wake-word listener active. Say 'Jarvis'...");
+            }
+        }
+
+        function handleCommand(cmd) {
+            if (cmd.includes("time") || cmd.includes("టైం") || cmd.includes("సమయం")) {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                const reply = `The current time is ${timeString}, Sir.`;
+                logMessage(`JARVIS: ${reply}`);
+                speak(reply);
+            } 
+            else if (cmd.includes("telugu") || cmd.includes("తెలుగు")) {
+                const reply = "నమస్కారం సార్. నేను మీకు ఎలా సహాయపడగలను?";
+                logMessage(`JARVIS: ${reply}`);
+                speakTelugu(reply);
+            }
+            else if (cmd.includes("status") || cmd.includes("report")) {
+                const reply = "All systems are online and operating at 100 percent efficiency, Sir.";
+                logMessage(`JARVIS: ${reply}`);
+                speak(reply);
+            }
+            else {
+                const reply = "Yes Sir, I am here. Ready for your command.";
+                logMessage(`JARVIS: ${reply}`);
+                speak(reply);
+            }
+        }
+
+        // JARVIS English Voice
+        function speak(text) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-GB'; // British accent like movie JARVIS
+            utterance.pitch = 0.9;
+            utterance.rate = 1.0;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // JARVIS Telugu Voice
+        function speakTelugu(text) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'te-IN';
+            utterance.pitch = 0.95;
+            utterance.rate = 1.0;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function logMessage(msg) {
+            output.innerHTML += `<br>${msg}`;
+            output.scrollTop = output.scrollHeight;
+        }
+    </script>
+
+</body>
+</html>
