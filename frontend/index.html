@@ -1,372 +1,260 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WORLD BOOKS AI</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J.A.R.V.I.S. VOICE SYSTEM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', Courier, monospace;
+        }
 
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+        body {
+            background-color: #020813;
+            color: #00f3ff;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            overflow: hidden;
+            padding: 20px;
+            background-image: radial-gradient(circle at center, #061c36 0%, #020813 70%);
+        }
 
-<style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Orbitron',sans-serif;
-}
+        .hud-header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(0, 243, 255, 0.3);
+            padding-bottom: 10px;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
 
-body{
-background:#000;
-color:#0ff;
-padding:20px;
-overflow-x:hidden;
-}
+        .status-blink {
+            animation: blink 1.5s infinite;
+            color: #00ff88;
+        }
 
-header{
-text-align:center;
-}
+        .core-container {
+            position: relative;
+            width: 260px;
+            height: 260px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
 
-header h1{
-letter-spacing:4px;
-text-shadow:0 0 12px #0ff;
-}
+        .ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid transparent;
+        }
 
-header p{
-font-size:10px;
-letter-spacing:3px;
-margin-top:10px;
-}
+        .ring-1 {
+            width: 250px;
+            height: 250px;
+            border-top: 3px solid #00f3ff;
+            border-bottom: 3px solid #00f3ff;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+            animation: spin 8s linear infinite;
+        }
 
-.core{
-position:relative;
-width:160px;
-height:160px;
-margin:25px auto;
-}
+        .ring-2 {
+            width: 200px;
+            height: 200px;
+            border-left: 4px dashed #00a8ff;
+            border-right: 4px dashed #00a8ff;
+            animation: spinReverse 6s linear infinite;
+        }
 
-.ring{
-position:absolute;
-inset:0;
-border:2px solid #0ff;
-border-radius:50%;
-box-shadow:0 0 15px #0ff;
-}
+        .ring-3 {
+            width: 150px;
+            height: 150px;
+            border: 2px solid rgba(0, 243, 255, 0.6);
+            box-shadow: inset 0 0 25px rgba(0, 243, 255, 0.5);
+            animation: pulse 2s ease-in-out infinite;
+        }
 
-.r1{
-border-top-color:transparent;
-animation:spin 3s linear infinite;
-}
+        .core-center {
+            width: 95px;
+            height: 95px;
+            background: radial-gradient(circle, #00f3ff 0%, #0051ff 80%);
+            border-radius: 50%;
+            box-shadow: 0 0 40px #00f3ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #020813;
+            font-weight: bold;
+            font-size: 13px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            z-index: 10;
+            text-align: center;
+            transition: all 0.3s;
+        }
 
-.r2{
-inset:20px;
-border-bottom-color:transparent;
-animation:spin 2s linear infinite reverse;
-}
+        .listening-active {
+            box-shadow: 0 0 60px #00ff88, inset 0 0 20px #ffffff;
+            background: radial-gradient(circle, #00ff88 0%, #00a8ff 80%);
+        }
 
-.center{
-position:absolute;
-inset:50px;
-background:#0ff;
-border-radius:50%;
-box-shadow:0 0 30px #0ff;
-animation:pulse 1.5s infinite;
-}
+        .hud-terminal {
+            width: 100%;
+            max-width: 400px;
+            height: 160px;
+            border: 1px solid rgba(0, 243, 255, 0.4);
+            background: rgba(0, 20, 40, 0.7);
+            padding: 12px;
+            border-radius: 5px;
+            box-shadow: inset 0 0 15px rgba(0, 243, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
 
-@keyframes spin{
-to{transform:rotate(360deg)}
-}
+        .terminal-text {
+            font-size: 13px;
+            line-height: 1.5;
+            overflow-y: auto;
+            color: #b8faff;
+        }
 
-@keyframes pulse{
-50%{opacity:.4}
-}
+        .hud-footer {
+            font-size: 10px;
+            color: rgba(0, 243, 255, 0.6);
+            text-align: center;
+            letter-spacing: 1.5px;
+        }
 
-.core-text{
-text-align:center;
-font-size:11px;
-letter-spacing:3px;
-}
-
-.search{
-display:flex;
-gap:8px;
-margin:25px 0;
-}
-
-input{
-flex:1;
-min-width:0;
-background:#000;
-border:1px solid #0ff;
-color:#0ff;
-padding:13px;
-outline:none;
-}
-
-button{
-background:#0ff;
-color:#000;
-border:none;
-padding:12px;
-font-weight:bold;
-cursor:pointer;
-}
-
-.categories{
-display:flex;
-gap:8px;
-overflow-x:auto;
-padding:10px 0;
-}
-
-.categories button{
-white-space:nowrap;
-}
-
-h2{
-font-size:15px;
-margin:20px 0;
-}
-
-#results{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-gap:15px;
-}
-
-.book{
-border:1px solid rgba(0,255,255,.4);
-background:rgba(0,255,255,.04);
-padding:10px;
-text-align:center;
-}
-
-.book img{
-width:100%;
-height:180px;
-object-fit:contain;
-}
-
-.book h3{
-font-size:11px;
-margin:10px 0;
-}
-
-.book p{
-font-size:9px;
-margin:8px 0;
-color:#aaa;
-}
-
-.book a{
-display:block;
-background:#0ff;
-color:#000;
-padding:8px;
-font-size:10px;
-text-decoration:none;
-margin-top:10px;
-}
-
-.status{
-border:1px solid rgba(0,255,255,.3);
-padding:12px;
-margin:20px 0;
-font-size:11px;
-}
-
-#message{
-text-align:center;
-font-size:11px;
-margin:20px 0;
-}
-
-footer{
-text-align:center;
-font-size:9px;
-margin-top:35px;
-opacity:.6;
-}
-
-@media(max-width:600px){
-body{padding:12px}
-.search{flex-wrap:wrap}
-.search input{flex:1 1 100%}
-#results{
-grid-template-columns:repeat(2,minmax(0,1fr));
-}
-}
-</style>
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes spinReverse { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.06); opacity: 1; } }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    </style>
 </head>
-
 <body>
 
-<header>
-<h1>WORLD BOOKS AI</h1>
-<p>UNIVERSAL KNOWLEDGE DATABASE</p>
-</header>
+    <div class="hud-header">
+        <span>SYS: J.A.R.V.I.S. v2.1</span>
+        <span class="status-blink" id="sys-status">● STANDBY</span>
+    </div>
 
-<div class="core">
-<div class="ring r1"></div>
-<div class="ring r2"></div>
-<div class="center"></div>
-</div>
+    <div class="core-container">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+        <div class="core-center" id="coreBtn" onclick="startJarvisSystem()">ACTIVATE<br>MIC</div>
+    </div>
 
-<div class="core-text">
-AI KNOWLEDGE SYSTEM
-</div>
+    <div class="hud-terminal">
+        <div class="terminal-text" id="output">
+            > System ready.<br>
+            > Tap 'ACTIVATE MIC' to enable voice commands.<br>
+            > Say "Jarvis open YouTube".
+        </div>
+        <div class="hud-footer">VOICE PROTOCOL // COMMAND READY</div>
+    </div>
 
-<div class="status">
-SYSTEM STATUS: <span style="color:#0f0">ONLINE</span>
-<br><br>
-DATABASE: OPEN LIBRARY
-<br><br>
-ACCESS: GLOBAL BOOK SEARCH
-</div>
+    <script>
+        const output = document.getElementById('output');
+        const coreBtn = document.getElementById('coreBtn');
+        const sysStatus = document.getElementById('sys-status');
 
-<h2>SEARCH ALL BOOKS</h2>
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let recognition;
+        let isSystemActive = false;
 
-<div class="search">
-<input
-id="searchInput"
-type="text"
-placeholder="Enter book name or author..."
->
-<button onclick="searchBooks()">SEARCH</button>
-</div>
+        if (SpeechRecognition) {
+            recognition = new SpeechRecognition();
+            recognition.continuous = true;
+            recognition.interimResults = false;
+            recognition.lang = 'en-IN';
 
-<h2>BOOK CATEGORIES</h2>
+            recognition.onstart = function() {
+                sysStatus.innerText = "● LISTENING";
+                coreBtn.classList.add('listening-active');
+                coreBtn.innerHTML = "J.A.R.V.I.S";
+            };
 
-<div class="categories">
-<button onclick="category('Science')">SCIENCE</button>
-<button onclick="category('History')">HISTORY</button>
-<button onclick="category('Technology')">TECHNOLOGY</button>
-<button onclick="category('Space')">SPACE</button>
-<button onclick="category('Fantasy')">FANTASY</button>
-<button onclick="category('Mystery')">MYSTERY</button>
-<button onclick="category('Adventure')">ADVENTURE</button>
-<button onclick="category('Philosophy')">PHILOSOPHY</button>
-<button onclick="category('Telugu')">TELUGU</button>
-</div>
+            recognition.onresult = function(event) {
+                const last = event.results.length - 1;
+                const transcript = event.results[last][0].transcript.trim().toLowerCase();
+                
+                logMessage(`You: "${transcript}"`);
 
-<h2>BOOK DATABASE</h2>
+                if (transcript.includes("jarvis") || transcript.includes("జార్విస్")) {
+                    handleCommand(transcript);
+                }
+            };
 
-<div id="message">Search for books to begin.</div>
+            recognition.onerror = function(event) {
+                if (event.error !== 'no-speech') {
+                    logMessage(`> Error: ${event.error}`);
+                }
+            };
 
-<div id="results"></div>
+            recognition.onend = function() {
+                if (isSystemActive) {
+                    recognition.start();
+                }
+            };
+        } else {
+            logMessage("> Error: Speech Recognition not supported.");
+        }
 
-<footer>
-WORLD BOOKS AI
-<br><br>
-KNOWLEDGE WITHOUT BOUNDARIES
-</footer>
+        function startJarvisSystem() {
+            if (!isSystemActive && recognition) {
+                isSystemActive = true;
+                recognition.start();
+                speak("Jarvis online. Ready for your command, Sir.");
+                logMessage("> Listening for commands...");
+            }
+        }
 
-<script>
+        function handleCommand(cmd) {
+            // YouTube Open Command Check
+            if (cmd.includes("youtube") || cmd.includes("యూట్యూబ్")) {
+                const reply = "Opening YouTube for you, Sir.";
+                logMessage(`JARVIS: ${reply}`);
+                speak(reply);
+                setTimeout(() => {
+                    window.location.href = "https://www.youtube.com";
+                }, 1500);
+            } 
+            else if (cmd.includes("time") || cmd.includes("టైం") || cmd.includes("సమయం")) {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                const reply = `The current time is ${timeString}, Sir.`;
+                logMessage(`JARVIS: ${reply}`);
+                speak(reply);
+            } 
+            else {
+                const reply = "Yes Sir, I am listening.";
+                logMessage(`JARVIS: ${reply}`);
+                speak(reply);
+            }
+        }
 
-const results = document.getElementById("results");
-const message = document.getElementById("message");
-const input = document.getElementById("searchInput");
+        function speak(text) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-GB';
+            utterance.pitch = 0.9;
+            utterance.rate = 1.0;
+            window.speechSynthesis.speak(utterance);
+        }
 
-async function searchBooks(query){
-
-query = query || input.value.trim();
-
-if(!query){
-message.textContent = "Please enter a book name.";
-return;
-}
-
-message.textContent = "SEARCHING GLOBAL BOOK DATABASE...";
-results.innerHTML = "";
-
-try{
-
-const url =
-"https://openlibrary.org/search.json?q=" +
-encodeURIComponent(query) +
-"&fields=key,title,author_name,first_publish_year,cover_i,language&limit=30";
-
-const response = await fetch(url);
-
-if(!response.ok){
-throw new Error("Database unavailable");
-}
-
-const data = await response.json();
-
-if(!data.docs || data.docs.length === 0){
-message.textContent = "No books found.";
-return;
-}
-
-message.textContent =
-data.numFound.toLocaleString() +
-" matching records found. Showing " +
-data.docs.length + " results.";
-
-data.docs.forEach(book => {
-
-const card = document.createElement("div");
-card.className = "book";
-
-const cover = book.cover_i
-? "https://covers.openlibrary.org/b/id/" +
-book.cover_i + "-M.jpg"
-: "";
-
-const image = document.createElement("img");
-image.src = cover ||
-"https://placehold.co/150x200/000/00ffff?text=NO+COVER";
-image.alt = book.title || "Book cover";
-
-const title = document.createElement("h3");
-title.textContent = book.title || "Unknown title";
-
-const author = document.createElement("p");
-author.textContent =
-"Author: " +
-(book.author_name || ["Unknown"]).slice(0,2).join(", ");
-
-const year = document.createElement("p");
-year.textContent =
-"Published: " +
-(book.first_publish_year || "Unknown");
-
-const link = document.createElement("a");
-link.href = "https://openlibrary.org" + book.key;
-link.target = "_blank";
-link.rel = "noopener noreferrer";
-link.textContent = "BOOK DETAILS";
-
-card.append(image,title,author,year,link);
-results.appendChild(card);
-
-});
-
-}catch(error){
-
-message.textContent =
-"Unable to connect. Please check your internet connection.";
-
-console.error(error);
-
-}
-
-}
-
-function category(name){
-input.value = name;
-searchBooks(name);
-}
-
-input.addEventListener("keydown",function(event){
-if(event.key === "Enter"){
-searchBooks();
-}
-});
-
-</script>
+        function logMessage(msg) {
+            output.innerHTML += `<br>${msg}`;
+            output.scrollTop = output.scrollHeight;
+        }
+    </script>
 
 </body>
 </html>
-
